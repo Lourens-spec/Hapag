@@ -1,0 +1,100 @@
+.hapag-home {
+  --home-orange: #fc510b;
+  --home-green: #073b27;
+  --home-cream: #fff0cf;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  color: var(--home-green);
+  background: var(--home-orange);
+}
+
+.hapag-home::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 15% -13% -50% 35%;
+  border-radius: 76% 0 0 0;
+  transform: rotate(-22deg);
+  background: var(--home-cream);
+}
+
+.home-header, .home-hero {
+  width: min(100%, 1560px);
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 3.25vw, 3.25rem);
+}
+.home-header {
+  padding-block: .75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.home-brand { display: flex; align-items: center; gap: 1rem; }
+.home-brand strong {
+  font: 900 clamp(1.8rem, 4vw, 3.1rem)/1 'Arial Black', system-ui, sans-serif;
+  letter-spacing: -.08em;
+}
+.home-brand span { border-left: 1px solid currentColor; padding-left: 1rem; }
+.home-header nav { display: flex; gap: .35rem; }
+.home-header button {
+  color: var(--home-green);
+  border-color: transparent;
+  white-space: nowrap;
+  background: transparent;
+  font-weight: 750;
+}
+.home-header button:hover:not(:disabled) { background: var(--home-cream); }
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  flex: 1;
+  padding-block: clamp(.85rem, 2.2vw, 2rem);
+}
+.home-copy { z-index: 1; }
+.home-copy h1 {
+  font-family: Impact, 'Arial Black', system-ui, sans-serif;
+  font-size: clamp(4rem, min(12vw, 24vh), 12rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  transform: scaleX(.94);
+  transform-origin: left center;
+  margin: 0;
+}
+.home-copy p {
+  font-weight: 750;
+  font-size: clamp(1rem, 2.1vw, 1.6rem);
+  margin: 1rem 0 1.35rem;
+}
+.home-menu-button {
+  border-radius: 3rem;
+  border: 1px solid var(--home-green);
+  background: var(--home-green);
+  color: var(--home-cream);
+  font-weight: 750;
+  padding: .9rem 2.15rem;
+  font-size: 1.1rem;
+}
+.home-menu-button:hover:not(:disabled) { background: #14543a; color: #fff; }
+.home-food { width: 129%; max-width: min(129%, 112vh); display: block; justify-self: center; }
+.home-trim {
+  min-height: 9px;
+  background: var(--home-green);
+  border-top: 2px solid var(--home-cream);
+}
+
+@media (max-width: 760px) {
+  .home-brand span { display: none; }
+  .home-hero { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .home-copy h1 { font-size: clamp(3.7rem, 17vw, 6rem); }
+  .home-food { width: 115%; max-width: 32rem; }
+  .hapag-home::before { inset: 50% -25% -32% -8%; }
+}

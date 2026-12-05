@@ -1,0 +1,104 @@
+.customer-menu {
+  --menu-accent: #a34220;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(255px, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.menu-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .85rem;
+  margin-bottom: 1rem;
+}
+.menu-toolbar h1 { margin: 0; color: var(--hapag-dark); }
+.menu-toolbar input { width: min(100%, 17rem); border-radius: 2rem; padding: .65rem 1rem; }
+.menu-filters { display: flex; gap: .55rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.menu-filters button[aria-pressed="true"], .menu-dish-action button {
+  background: var(--menu-accent);
+  color: #fff;
+  border-color: var(--menu-accent);
+}
+.menu-filters button[aria-pressed="true"]:hover, .menu-dish-action button:hover:not(:disabled) {
+  background: #863519;
+}
+.menu-dish { overflow: hidden; padding: 0; }
+.menu-dish-body { padding: .8rem; display: flex; align-items: start; justify-content: space-between; gap: .6rem; }
+.menu-dish-body h2 { margin: 0 0 .3rem; overflow-wrap: anywhere; }
+.menu-dish-action { display: grid; justify-items: end; gap: .4rem; color: var(--menu-accent); white-space: nowrap; }
+
+/* Photo regions from the approved menu artwork. */
+.menu-photo { aspect-ratio: 2.45; background-image: url('../assets/menu-photos.png'); background-repeat: no-repeat; }
+.menu-photo.adobo { background-size: 336% 461%; background-position: 4.09% 41.0%; }
+.menu-photo.sinigang { background-size: 353% 461%; background-position: 49.08% 41.0%; }
+.menu-photo.pancit { background-size: 336% 516%; background-position: 4.09% 85.44%; }
+.menu-photo.rice { background-size: 353% 516%; background-position: 49.08% 85.44%; }
+
+.customer-cart { position: sticky; top: 1rem; }
+.customer-cart h2 { font-size: 1.55rem; color: var(--hapag-dark); }
+.customer-cart .total strong { color: var(--menu-accent); }
+.customer-cart .row { flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .customer-menu { grid-template-columns: minmax(0, 1fr); }
+  .customer-cart { position: static; }
+}
+@media (max-width: 520px) {
+  .customer-dishes .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.menu-photo.halo-halo {
+  background-image: url('../assets/halo-halo.png');
+  background-size: cover;
+  background-position: center 22%;
+}
+
+.uploaded-dish-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.45;
+  object-fit: cover;
+}
+
+/* Fit three compact cards next to the cart on wide desktop screens. */
+.hapag-layout.customer {
+  max-width: 1480px;
+}
+
+.hapag-layout.customer .hapag-content {
+  padding: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.hapag-content .menu-toolbar h1 {
+  margin: 0;
+}
+
+.customer-dishes .menu-dish {
+  padding: .65rem;
+}
+
+.menu-dish .menu-photo,
+.menu-dish .uploaded-dish-photo {
+  border-radius: .4rem;
+}
+
+.customer-dishes .menu-dish-body {
+  padding: .65rem .15rem .15rem;
+}
+
+@media (min-width: 1200px) {
+  .customer-menu {
+    grid-template-columns: minmax(0, 1fr) clamp(275px, 23vw, 335px);
+  }
+
+  .customer-dishes .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .menu-toolbar input {
+    width: clamp(16rem, 30vw, 28rem);
+  }
+}

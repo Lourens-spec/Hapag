@@ -1,0 +1,272 @@
+:root {
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color: #202e29;
+  background: #f4f6f1;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #ccd8cf;
+  background: #fff;
+  color: #253a30;
+  border-radius: 0.55rem;
+  font-weight: 650;
+}
+button:hover:not(:disabled) {
+  background: #e8efe8;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #bd6b38;
+  outline-offset: 3px;
+}
+.frame {
+  width: min(1100px, 100% - 3rem);
+  margin-inline: auto;
+}
+.top {
+  background: #fff;
+  border-bottom: 1px solid #dbe3da;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.brand small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #53655b;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  background: #1d5140;
+  color: #fff;
+  border-radius: 0.7rem;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+nav button {
+  border-color: transparent;
+}
+nav .selected {
+  color: #1d5140;
+  background: #e4eee6;
+}
+main {
+  padding-bottom: 3rem;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  margin: 2.5rem 0 1.5rem;
+}
+h2 {
+  font-size: 1.125rem;
+  margin: 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #dbe3da;
+  border-radius: 0.85rem;
+  padding: 1.15rem;
+}
+.dish h2 {
+  margin: 0.85rem 0 1rem;
+  overflow-wrap: anywhere;
+}
+.dish-bottom,
+.row,
+.history-heading,
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.stock {
+  display: inline-block;
+  font-size: 0.875rem;
+  color: #254d38;
+  background: #e8f1e8;
+  border-radius: 0.4rem;
+  padding: 0.18rem 0.45rem;
+}
+.stock.low {
+  color: #783a16;
+  background: #fff0dd;
+}
+.primary {
+  background: #1d5140;
+  color: #fff;
+  border-color: #1d5140;
+}
+.primary:hover:not(:disabled) {
+  background: #28654f;
+}
+.wide {
+  width: 100%;
+}
+.order h2 {
+  margin-bottom: 0.65rem;
+}
+.muted {
+  color: #53655b;
+}
+.notice {
+  border-left: 4px solid #29634e;
+  padding: 0.6rem 0.85rem;
+  background: #e4eee6;
+}
+.row {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #e5ebe5;
+  overflow-wrap: anywhere;
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.total {
+  border-top: 1px solid #e5ebe5;
+  padding: 1rem 0;
+  margin-top: 1rem;
+}
+.stepper,
+.form-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.stepper button {
+  padding: 0.22rem 0.6rem;
+}
+label {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.7rem 0;
+  font-weight: 600;
+}
+input {
+  width: 100%;
+  border: 1px solid #ccd8cf;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.6rem;
+}
+.history {
+  max-width: 720px;
+}
+.history-order + .history-order {
+  border-top: 1px solid #e5ebe5;
+  padding-top: 0.9rem;
+}
+.history-order ul {
+  padding-left: 1.3rem;
+}
+@media (max-width: 700px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .frame {
+    width: calc(100% - 2rem);
+  }
+}
+@media (max-width: 365px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  nav button {
+    padding-inline: 0.45rem;
+  }
+}
+
+.login-page { min-height: 100dvh; display: grid; place-items: center; padding: 1rem; }
+.login-card { width: min(100%, 390px); padding: 1.7rem; }
+.login-card h1 { margin: 1.3rem 0 1rem; font-size: 2rem; }
+.login-card button { margin-top: .55rem; }
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 3rem;
+}
+
+.password-field .password-toggle {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 2.75rem;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.audit-panel {
+  overflow-x: auto;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.audit-table th,
+.audit-table td {
+  padding: .7rem;
+  border-bottom: 1px solid #e5ebe5;
+  vertical-align: top;
+}

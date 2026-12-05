@@ -1,0 +1,89 @@
+/* Shared Hapag theme. Screen-specific styles remain in style.css. */
+:root {
+  --hapag-green: #236047;
+  --hapag-dark: #173f32;
+  --hapag-pale: #e0ecdf;
+  --hapag-border: #dce4da;
+  background: #f5f6f0;
+}
+
+.hapag-topbar { background: var(--hapag-dark); color: #fff; }
+.hapag-topbar .header { width: min(1460px, 100% - 3rem); min-height: 76px; }
+.hapag-topbar .brand small, .hapag-account small { color: #d0e1d9; }
+.hapag-topbar .mark { background: #d8ecd5; color: var(--hapag-dark); }
+.hapag-account { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.hapag-role { font-weight: 650; }
+.hapag-layout {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  max-width: 1460px;
+  min-height: calc(100dvh - 76px);
+  margin: auto;
+}
+.hapag-layout.customer { grid-template-columns: minmax(0, 1fr); max-width: 1180px; }
+.hapag-sidebar { border-right: 1px solid var(--hapag-border); padding: 2rem 1rem; }
+.hapag-sidebar nav { display: grid; gap: .45rem; }
+.hapag-sidebar button { text-align: left; background: transparent; }
+.hapag-sidebar button[aria-current="page"] {
+  background: var(--hapag-pale);
+  color: var(--hapag-dark);
+  border-color: #d3e2d1;
+}
+.hapag-content { min-width: 0; padding: clamp(1rem, 4vw, 3.5rem); }
+.hapag-content h1, .login-card h1 {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+.hapag-content h1 { margin: 0 0 1.5rem; }
+.panel {
+  border-color: var(--hapag-border);
+  border-radius: .9rem;
+  box-shadow: 0 5px 14px #253b2a08;
+}
+.primary { background: var(--hapag-green); border-color: var(--hapag-green); }
+.login-page { background: linear-gradient(145deg, #e0ecdf, #f5f6f0 65%); }
+.login-card { padding: clamp(1.3rem, 4vw, 2.2rem); width: min(100%, 420px); }
+.audit-table thead { color: #405b4c; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #af5e25;
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .hapag-layout { grid-template-columns: minmax(0, 1fr); }
+  .hapag-sidebar { border-right: 0; border-bottom: 1px solid var(--hapag-border); padding: .65rem 1rem; }
+  .hapag-sidebar nav { display: flex; flex-wrap: wrap; }
+}
+@media (max-width: 700px) {
+  .hapag-topbar .header { width: calc(100% - 2rem); }
+}
+
+.audit-panel {
+  max-height: min(65vh, 32rem);
+  overflow: auto;
+  padding-block: 0;
+}
+
+.audit-panel:focus-visible {
+  outline: 2px solid #af5e25;
+  outline-offset: 3px;
+}
+
+.audit-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+  box-shadow: inset 0 -1px var(--hapag-border);
+}
+
+.login-card .forgot-password-link {
+  display: block;
+  margin: .35rem 0 .65rem auto;
+  padding: .2rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--hapag-green);
+  text-decoration: underline;
+}
