@@ -39,6 +39,16 @@ begin
       locked_until = case when attempts.failures >= 5 then now() + interval '15 minutes' end
   where user_id = account_id;
 
+  if result = 'failure' then
+    insert into public.hapag_audit(actor_id, action, item_name)
+    values (account_id, 'security.failed_login', login_email);
+  end if;
+
+  if result = 'failure' and attempts.failures = 5 then
+    insert into public.hapag_audit(actor_id, action, item_name)
+    values (account_id, 'security.lockout', login_email);
+  end if;
+
   return attempts.failures >= 5;
 end;
 $$;
