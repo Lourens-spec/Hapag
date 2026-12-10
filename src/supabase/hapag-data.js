@@ -34,8 +34,8 @@ export async function loadMenu(token) {
 }
 
 export async function loadOrders(token) {
-  const rows = await database(token, 'hapag_orders?select=id,created_at,items,total_cents&order=id.desc&limit=100');
-  return rows.map(row => ({ number: row.id, time: row.created_at, items: row.items, total: row.total_cents }));
+  const rows = await database(token, 'rpc/hapag_read_orders');
+  return rows.slice(0, 100).map(row => ({ number: row.id, time: row.created_at, items: row.items, total: row.total_cents }));
 }
 
 export function sendOrder(token, cart) {
